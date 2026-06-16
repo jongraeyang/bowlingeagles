@@ -1,0 +1,471 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#0B1F3A;
+    color:white;
+    font-family:Arial, sans-serif;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+header{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+header h1{
+    font-size:40px;
+}
+
+.card{
+    background:#162B4D;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+#memberGrid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:10px;
+    margin-top:15px;
+}
+
+.member{
+    background:#243C63;
+    padding:15px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.member:hover{
+    transform:scale(1.03);
+}
+
+.member.selected{
+    border:3px solid #2196F3;
+}
+
+button{
+    width:100%;
+    margin-top:15px;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#2196F3;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+.analysis-card {
+    background: #0F2442;
+    border: 1px solid #2196F3;
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.team-wrap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 15px;
+}
+
+.team-card {
+    background: #243C63;
+    border-radius: 14px;
+    padding: 15px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+    .team-card h3 {
+        color: #FFD700;
+        margin-bottom: 8px;
+    }
+
+    .team-card p {
+        margin-bottom: 10px;
+    }
+
+@media(max-width:600px) {
+    .team-wrap {
+        grid-template-columns: 1fr;
+    }
+}
+.plan-card {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+    .plan-card:last-child {
+        border-bottom: none;
+    }
+.select-plan-btn {
+    margin-top: 15px;
+    background: #FFD700;
+    color: #0B1F3A;
+    font-weight: bold;
+}
+
+.active-match {
+    border: 2px solid #FFD700;
+}
+
+.match-mode {
+    margin-top: 15px;
+    color: #FFD700;
+    font-weight: bold;
+}
+.hidden {
+    display: none;
+}
+
+.sub-text {
+    color: rgba(255,255,255,0.7);
+    margin-top: 6px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.team-count-wrap {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.team-count-btn {
+    background: #243C63;
+    color: white;
+    border: 2px solid transparent;
+}
+
+    .team-count-btn.selected {
+        border: 2px solid #FFD700;
+        background: #1F4E89;
+    }
+
+.secondary-btn {
+    background: #243C63;
+    margin-top: 15px;
+}
+
+.result-card {
+    text-align: center;
+}
+
+.winner-title {
+    color: #FFD700;
+    font-size: 28px;
+    margin: 20px 0;
+}
+
+.winner-names {
+    font-size: 24px;
+    font-weight: bold;
+    animation: winnerZoom 1.2s ease forwards;
+}
+
+@keyframes winnerZoom {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    60% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+.team-size {
+    margin-top: 8px;
+    color: rgba(255,255,255,0.65);
+    font-size: 13px;
+}
+.member-editor {
+    margin-top: 15px;
+    background: #0F2442;
+    border-radius: 14px;
+    padding: 15px;
+    border: 1px solid rgba(255,255,255,0.12);
+}
+
+    .member-editor h3 {
+        margin-bottom: 15px;
+    }
+
+.member-add-box {
+    display: grid;
+    grid-template-columns: 1fr 90px 80px;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.member-edit-row {
+    display: grid;
+    grid-template-columns: 1fr 90px 70px;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+    .member-add-box input,
+    .member-edit-row input {
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        background: #243C63;
+        color: white;
+        font-size: 15px;
+    }
+
+.delete-member-btn {
+    background: #FF5252;
+    font-size: 14px;
+    padding: 10px;
+    margin-top: 0;
+}
+.match-setting-box {
+    margin-top: 20px;
+    background: #0F2442;
+    border-radius: 14px;
+    padding: 15px;
+    border: 1px solid rgba(255,255,255,0.12);
+}
+
+    .match-setting-box h3 {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+
+.option-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.option-btn,
+.game-count-btn {
+    background: #243C63;
+    color: white;
+    border: 2px solid transparent;
+}
+
+    .option-btn.selected,
+    .game-count-btn.selected {
+        border: 2px solid #FFD700;
+        background: #1F4E89;
+    }
+
+.rule-info {
+    margin-top: 15px;
+    background: #162B4D;
+    padding: 14px;
+    border-radius: 12px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.5;
+}
+.score-team-box {
+    background: #0F2442;
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.score-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+    .score-row input {
+        width: 90px;
+        padding: 10px;
+        border: none;
+        border-radius: 10px;
+        background: #243C63;
+        color: white;
+    }
+.previous-score-box {
+    background: #081A30;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 18px;
+}
+
+    .previous-score-box h3 {
+        margin-bottom: 12px;
+        color: #FFD700;
+    }
+
+.previous-game-card {
+    background: #162B4D;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+    .previous-game-card p {
+        margin-top: 6px;
+        color: rgba(255,255,255,0.85);
+    }
+
+.total-score-card {
+    background: #243C63;
+    border: 1px solid #FFD700;
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 12px;
+}
+
+    .total-score-card p {
+        margin-top: 6px;
+        font-weight: bold;
+    }
+
+.winner-line {
+    color: #FFD700 !important;
+    font-weight: bold;
+}
+.handicap-box {
+    margin-top: 18px;
+    background: #081A30;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 14px;
+    padding: 15px;
+}
+
+    .handicap-box h3 {
+        margin-bottom: 10px;
+    }
+
+.handicap-summary {
+    font-size: 30px;
+    font-weight: bold;
+    color: #FFD700;
+    margin-bottom: 15px;
+}
+
+.handicap-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #162B4D;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+.handicap-team-name {
+    font-weight: bold;
+}
+
+.handicap-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+    .handicap-control button {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        margin: 0;
+        border-radius: 50%;
+        font-size: 20px;
+        font-weight: bold;
+        background: #2196F3;
+    }
+
+    .handicap-control span {
+        min-width: 30px;
+        text-align: center;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+.handicap-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    color: rgba(255,255,255,0.9);
+}
+
+.no-handicap {
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 10px;
+}
+.result-card-row {
+    background: #162B4D;
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 12px;
+}
+
+    .result-card-row h3 {
+        margin-bottom: 8px;
+    }
+.record-player-card {
+    background: #0F2442;
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.12);
+}
+
+    .record-player-card h3 {
+        margin-bottom: 8px;
+    }
+
+    .record-player-card p {
+        color: rgba(255,255,255,0.8);
+    }
+
+.record-detail {
+    margin-top: 12px;
+    background: #162B4D;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.record-game-row {
+    display: grid;
+    grid-template-columns: 1fr 70px 80px 60px;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+    .record-game-row:last-child {
+        border-bottom: none;
+    }
+
+    .record-game-row small {
+        color: rgba(255,255,255,0.65);
+    }
+.delete-single-record-btn {
+    background: #FF5252;
+    font-size: 12px;
+    padding: 7px;
+    margin: 0;
+}

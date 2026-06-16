@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTS</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>🎳 BTS</h1>
+            <p>Bowling Teammaking System</p>
+        </header>
+
+        <!-- 1페이지: 참석자 선택 + 팀 수 선택 -->
+        <section id="pageSetup" class="page">
+
+            <div class="card">
+                <h2>1. 참석자 선택</h2>
+                <p class="sub-text">
+                    오늘 참가할 멤버를 선택하세요.
+                </p>
+
+                <div id="memberGrid"></div>
+                <button class="secondary-btn" onclick="openMemberEditor()">
+                    멤버 관리
+                </button>
+                <button class="secondary-btn" onclick="openRecordPage()">
+                    개인 기록 확인
+                </button>
+
+                <div id="memberEditor" class="member-editor hidden"></div>
+            </div>
+
+            <div class="card">
+                <h2>2. 팀 수 선택</h2>
+                <p class="sub-text">
+                    오늘 몇 팀으로 나눌지 선택하세요.
+                </p>
+
+                <div class="team-count-wrap">
+                    <button class="team-count-btn selected" data-team-count="2">
+                        2팀
+                    </button>
+
+                    <button class="team-count-btn" data-team-count="3">
+                        3팀
+                    </button>
+
+                    <button class="team-count-btn" data-team-count="4">
+                        4팀
+                    </button>
+                </div>
+
+                <button id="generateBtn">
+                    AI 팀 편성 시작
+                </button>
+            </div>
+
+        </section>
+
+        <!-- 개인 기록 페이지 -->
+        <section id="pageRecords" class="page hidden">
+
+            <div class="card">
+                <h2>개인 기록</h2>
+
+                <div id="recordList"></div>
+
+                <button class="secondary-btn" onclick="showPage('pageSetup')">
+                    돌아가기
+                </button>
+            </div>
+
+        </section>
+
+        <!-- 2페이지: 추천안 선택 -->
+        <section id="pagePlans" class="page hidden">
+
+            <div class="card">
+                <h2>추천안 선택</h2>
+                <p class="sub-text">
+                    AI 편성관이 제안한 조합 중 하나를 선택하세요.
+                </p>
+
+                <div id="resultArea"></div>
+
+                <button class="secondary-btn" onclick="showPage('pageSetup')">
+                    이전으로
+                </button>
+            </div>
+
+        </section>
+
+        <!-- 3페이지: 현재 경기 + 점수 입력 -->
+        <section id="pageMatch" class="page hidden">
+
+            <div class="card">
+                <h2>현재 경기</h2>
+
+                <div id="matchArea"></div>
+
+                <button class="secondary-btn" onclick="showPage('pagePlans')">
+                    추천안 다시 보기
+                </button>
+            </div>
+
+        </section>
+
+        <!-- 4페이지: 결과 화면 -->
+        <section id="pageScore" class="page hidden">
+
+            <div class="card">
+
+                <h2 id="gameTitle">
+                    Game 1
+                </h2>
+
+                <div id="scoreInputArea">
+
+                </div>
+
+            </div>
+
+        </section>
+        <section id="pageResult" class="page hidden">
+
+            <div class="card result-card">
+                <h2>경기 결과</h2>
+
+                <div id="finalResultArea"></div>
+
+                <button id="closeResultBtn">
+                    닫기
+                </button>
+            </div>
+
+        </section>
+
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("/-/service-worker.js");
+        }
+    </script>
+
+</body>
+</html>
